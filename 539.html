@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>539 重點關注板</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* 版面：單欄儀表板，左主右側欄（桌面），手機改單欄。深藍＝上一期開出，橘＝連莊。 */
+:root{
+  --font:"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif;
+  --bg:#F3F5F9; --card:#FFFFFF; --ink:#15202E; --mute:#667388; --line:#DCE2EC;
+  --navy:#1F3864; --ball:#1F3864; --accent:#E8710A; --accent-soft:#FDE6CC; --rep-bg:#FDE6CC; --on-navy:#FFFFFF;
+  --soft-blue:#E4ECFA; --blue-line:#9DB6E3; --focus:#2F6FEB; --good:#1E9E5A; --track:#E9EDF4;
+  --l0:#E8710A; --l1:#D9E5F8; --l2:#B7CBEE; --l3:#4A6FB5; --l4:#1F3864; --l0t:#FFFFFF; --l1t:#15202E; --l2t:#15202E; --l3t:#FFFFFF; --l4t:#FFFFFF;
+  --cold-bg:#15202E; --cold-t:#FFFFFF; --hit-bg:#D92D2D;
+  --shadow:0 1px 2px rgba(20,30,50,.06),0 6px 18px rgba(20,30,50,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1524; --card:#172138; --ink:#E7ECF6; --mute:#93A1BA; --line:#2B3955;
+    --navy:#8FB1F2; --ball:#3F6CC6; --accent:#FF9A3D; --accent-soft:#4A3318; --rep-bg:#2B2013; --on-navy:#0E1524;
+    --soft-blue:#1F2E4E; --blue-line:#3C5A94; --focus:#7FA6F5; --good:#46C27F; --track:#22304D; --shadow:none;
+    --l0:#FF9A3D; --l1:#223253; --l2:#35538F; --l3:#5B84D3; --l4:#A9C2F5; --l0t:#0E1524; --l1t:#E7ECF6; --l2t:#E7ECF6; --l3t:#0E1524; --l4t:#0E1524; --cold-bg:#E7ECF6; --cold-t:#0E1524;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1524; --card:#172138; --ink:#E7ECF6; --mute:#93A1BA; --line:#2B3955;
+  --navy:#8FB1F2; --ball:#3F6CC6; --accent:#FF9A3D; --accent-soft:#4A3318; --rep-bg:#2B2013; --on-navy:#0E1524;
+  --soft-blue:#1F2E4E; --blue-line:#3C5A94; --focus:#7FA6F5; --good:#46C27F; --track:#22304D; --shadow:none;
+    --l0:#FF9A3D; --l1:#223253; --l2:#35538F; --l3:#5B84D3; --l4:#A9C2F5; --l0t:#0E1524; --l1t:#E7ECF6; --l2t:#E7ECF6; --l3t:#0E1524; --l4t:#0E1524; --cold-bg:#E7ECF6; --cold-t:#0E1524;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;font-variant-numeric:tabular-nums}
+button{font-family:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding-block:12px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* header */
+.top{display:flex;gap:8px 12px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:6px}
+.top h1{margin:0;font-size:26px;letter-spacing:.5px;color:var(--navy)}
+.top .sub{color:var(--mute);font-size:13px;margin-top:2px}
+.status{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--mute);display:inline-block}
+.chip.live i{background:var(--good)} .chip.loading i{background:var(--accent);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:5px 12px;cursor:pointer;font-size:13px}
+.btn:hover{border-color:var(--blue-line)}
+.btn:focus-visible,.ball:focus-visible,.cell:focus-visible,.seg button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.pad{padding:13px 16px}
+
+/* balls */
+.ball{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);
+  font-weight:700;font-size:16px;line-height:1;display:inline-grid;place-items:center;cursor:pointer;padding:0;
+  transition:transform .12s ease,box-shadow .12s ease}
+button.ball:hover,.cell:hover .ball{transform:translateY(-2px);box-shadow:0 5px 12px rgba(0,0,0,.14)}
+.ball.win{background:var(--soft-blue);border-color:var(--blue-line)}
+.ball.last{background:var(--ball);border-color:var(--ball);color:#fff}
+.ball.rep{border-color:var(--accent);border-width:3px}
+.ball.last.rep{box-shadow:0 0 0 3px var(--accent-soft)}
+.ball.lg{width:48px;height:48px;font-size:18px}
+.ball.sm{width:36px;height:36px;font-size:14px;cursor:default}
+.ball.sm.rep{border-width:3px}
+.ball.sm:hover{transform:none;box-shadow:none}
+.balls{display:flex;flex-wrap:wrap;gap:7px}
+
+/* hero */
+.hero .hero-top{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:8px}
+.eyebrow{font-size:13px;color:var(--mute)}
+.hero h2{margin:0;font-size:20px;color:var(--navy)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:transparent;padding:6px 13px;font-size:13px;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--on-navy)}
+.seg-label{font-size:12px;color:var(--mute);margin:0 8px 0 0}
+.ctl{display:flex;align-items:center}
+.hero-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
+.group{border:1px solid var(--line);border-radius:12px;padding:10px 12px 10px;background:var(--bg)}
+.group.g-rep{border-color:var(--accent);background:var(--rep-bg)}
+.gh{display:flex;align-items:baseline;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.gh b{font-size:16px}
+.gh small{color:var(--mute);font-size:12px}
+.g-rep .gh b{color:var(--accent)}
+.cap{list-style:none;margin:6px 0 0;padding:0;font-size:13px;color:var(--mute)}
+.cap li{margin:1px 0}
+.cap b{color:var(--ink);margin-right:6px}
+.empty{color:var(--mute);font-size:13px;padding:10px 0}
+.honest{margin:14px 0 0;padding:11px 14px;border-radius:10px;background:var(--bg);border:1px dashed var(--line);font-size:13.5px;color:var(--ink)}
+.honest b{color:var(--navy)}
+
+/* main layout */
+.main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:10px;margin-top:10px;align-items:start}
+.side{position:sticky;top:12px;display:grid;gap:10px}
+.sec-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.sec-h h3{margin:0;font-size:17px;color:var(--navy)}
+.legend{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin-bottom:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend .ball{width:18px;height:18px;border-width:2px;cursor:default;transform:none!important;box-shadow:none!important}
+.legend .ball.rep{border-width:3px}
+
+/* number grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px}
+.cell{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 4px 5px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.cell:hover{border-color:var(--blue-line)}
+.cell.sel{border-color:var(--focus);box-shadow:0 0 0 2px var(--focus)}
+.cell .meta{font-size:12px;color:var(--mute);line-height:1.25;text-align:center}
+.cell .meta b{color:var(--ink)}
+.cell .ball{cursor:pointer}
+
+/* recent */
+.rows{display:grid;gap:2px}
+.row{display:grid;grid-template-columns:118px 1fr 70px;gap:10px;align-items:center;padding:4px 8px;border-radius:8px}
+.row:nth-child(odd){background:var(--bg)}
+.row .dt b{display:block;font-size:14px}
+.row .dt small{color:var(--mute);font-size:11.5px}
+.row .balls{gap:7px}
+.row .rn{text-align:right;font-size:13px;color:var(--mute)}
+.row .rn b{color:var(--accent);font-size:15px}
+.tagnew{font-size:11px;background:var(--navy);color:var(--on-navy);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+
+/* detail */
+.d-head{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.d-head h3{margin:0 0 6px;font-size:20px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+.tag.o{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+.tag.n{background:var(--ball);border-color:var(--ball);color:#fff}
+.tag.b{background:var(--soft-blue);border-color:var(--blue-line);color:var(--navy)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 8px}
+.tile{border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg)}
+.tile small{display:block;color:var(--mute);font-size:12px}
+.tile b{font-size:19px}
+.tile em{font-style:normal;font-size:12px;color:var(--mute);display:block}
+.d-sec{font-size:13px;color:var(--mute);margin:8px 0 4px;font-weight:700}
+.strip{display:flex;gap:3px;flex-wrap:wrap}
+.strip i{width:19px;height:19px;border-radius:5px;background:var(--track);display:inline-block}
+.strip i.on{background:var(--ball)} .strip i.rp{background:var(--accent)}
+.axis{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute);margin-top:4px}
+.ev{margin:0;padding:0;list-style:none;font-size:13px;max-height:150px;overflow:auto}
+.ev li{padding:3px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.ev li:last-child{border-bottom:0}
+.ev span{color:var(--mute)}
+
+/* stats bars */
+.cmp{margin:6px 0 8px}
+.cmp .lab{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
+.bar{position:relative;height:12px;border-radius:6px;background:var(--track);margin-bottom:4px}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--ball)}
+.bar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--accent);text-decoration:none}
+.bar-note{font-size:11.5px;color:var(--mute);display:flex;justify-content:space-between}
+.notes{font-size:12.5px;color:var(--mute);margin:10px 0 0;padding-left:18px}
+.notes li{margin:3px 0}
+/* 導覽列 */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;gap:6px;overflow-x:auto;padding:6px 0 8px;margin:0 0 2px;background:var(--bg);scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav button{white-space:nowrap;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 14px;font-size:13px;cursor:pointer}
+.nav button:hover{border-color:var(--blue-line)}
+.card{scroll-margin-top:60px}
+
+/* 推積表（跟原站同樣的排法） */
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.stbl{border-collapse:collapse;width:100%;font-size:14px}
+.stbl th,.stbl td{border:1px solid var(--line);padding:3px 6px;vertical-align:middle}
+.stbl thead th{background:var(--bg);font-size:13.5px;white-space:nowrap;text-align:center}
+.stbl thead th small{display:block;color:var(--mute);font-weight:400;font-size:11.5px}
+.stbl thead th.pend{background:var(--rep-bg)}
+.stbl tbody th{width:58px;text-align:center;background:var(--bg);font-weight:600;color:var(--mute)}
+.stbl td{background:var(--card);min-width:88px;height:32px}
+.stbl tfoot th,.stbl tfoot td{background:var(--bg);font-weight:700;text-align:center}
+.stbl tfoot th{color:var(--mute)}
+.stbl thead th:first-child,.stbl tbody th,.stbl tfoot th{position:sticky;left:0;z-index:2;box-shadow:1px 0 0 var(--line)}
+.stbl thead th:first-child{z-index:3}
+.tc{display:flex;flex-wrap:wrap;gap:3px}
+.tn{border:0;font-family:inherit;font-weight:700;font-size:14px;min-width:30px;padding:2px 6px;border-radius:5px;cursor:pointer;line-height:1.45;text-align:center}
+.tn.plain{background:transparent;color:var(--ink);font-weight:600}
+.tn.cold{background:var(--cold-bg);color:var(--cold-t)}
+.tn.hit{background:var(--hit-bg);color:#FFFFFF}
+.tn.sel{outline:2px solid var(--focus);outline-offset:1px}
+.tn:hover{filter:brightness(1.15)}
+.tleg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--mute);margin:8px 0 0}
+.tleg .tn{cursor:default;font-size:12.5px;min-width:26px}
+
+/* 遺漏表 */
+.blk{margin-top:12px}
+.blk-h{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap;margin:0 0 6px}
+.blk-h b{font-size:15.5px;color:var(--navy)}
+.blk-h span{font-size:12.5px;color:var(--mute)}
+.ladder{display:grid;gap:6px}
+.lrow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.lrow .lab{font-size:13.5px;line-height:1.35}
+.lrow .lab i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.lrow .lab small{color:var(--mute);font-size:12px}
+.lrow .chips{display:flex;flex-wrap:wrap;gap:9px;min-height:36px;align-items:center}
+.gchip{position:relative;width:38px;height:38px;border-radius:50%;border:2px solid transparent;font-weight:700;font-size:14px;display:inline-grid;place-items:center;cursor:pointer;padding:0;font-family:inherit}
+.gchip sup{position:absolute;right:-7px;top:-7px;font-size:10px;font-weight:700;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:0 4px;line-height:15px;min-width:19px;text-align:center}
+.gchip.sel{outline:3px solid var(--focus);outline-offset:2px}
+.gchip:hover{transform:translateY(-2px)}
+.lv0{background:var(--l0);color:var(--l0t)} .lv1{background:var(--l1);color:var(--l1t);border-color:var(--line)}
+.lv2{background:var(--l2);color:var(--l2t)} .lv3{background:var(--l3);color:var(--l3t)} .lv4{background:var(--l4);color:var(--l4t)}
+.hmscroll{overflow-x:auto;position:relative;padding-bottom:4px}
+.hmscroll canvas{display:block;cursor:pointer}
+.tip{position:absolute;z-index:5;pointer-events:none;background:var(--ink);color:var(--card);font-size:12px;padding:4px 9px;border-radius:6px;white-space:nowrap}
+.hmleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--mute);margin:8px 0 0}
+.hmleg span{display:inline-flex;align-items:center;gap:6px}
+.hmleg i{width:14px;height:14px;border-radius:3px;display:inline-block;border:1px solid var(--line)}
+.curve{margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg)}
+.curve .ct{display:flex;justify-content:space-between;gap:4px 14px;flex-wrap:wrap;font-size:13.5px;margin-bottom:6px}
+.curve .ct b{color:var(--navy)}
+.curve .ct span:last-child{color:var(--mute);font-size:12.5px}
+.curve svg{display:block;width:100%;height:auto}
+.crow{display:grid;grid-template-columns:112px 156px 214px minmax(130px,1fr) minmax(150px,1.1fr);gap:10px;align-items:center;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
+.crow+.crow{margin-top:4px}
+.crow small{color:var(--mute);font-size:12px}
+.crow .vd{font-size:12.5px;color:var(--mute)}
+.crow .vd.up{color:var(--good);font-weight:700} .crow .vd.down{color:var(--accent);font-weight:700}
+.rrow{display:grid;grid-template-columns:122px 78px 56px minmax(0,1fr);gap:10px;align-items:center;padding:4px 8px;border-radius:8px;font-size:13.5px}
+.rrow:nth-child(odd){background:var(--bg)}
+.rrow.hd{color:var(--mute);font-size:12px;padding-bottom:2px}
+.rrow .chips{display:flex;flex-wrap:wrap;gap:9px}
+.rrow .gchip{width:32px;height:32px;font-size:13px;cursor:default}
+.rrow .gchip:hover{transform:none}
+.sumnote{font-size:13px;color:var(--mute);margin:6px 0 0}
+@media (max-width:760px){.lrow{grid-template-columns:minmax(0,1fr);gap:6px}.crow{grid-template-columns:1fr 1fr}.rrow{grid-template-columns:62px 52px 40px minmax(0,1fr);gap:6px;font-size:12.5px}}
+
+/* 本期開出 */
+.today{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;border:1px solid var(--blue-line);background:var(--soft-blue);border-radius:12px;padding:8px 14px;margin-bottom:10px}
+.today .tt{min-width:150px}
+.today .tt b{display:block;font-size:16px;color:var(--navy);line-height:1.3}
+.today .tt small{color:var(--mute);font-size:12.5px}
+.today .balls{gap:7px}
+.today .res{margin-left:auto;font-size:13.5px;max-width:100%}
+.today .res b{color:var(--accent);font-size:16px}
+.ball.empty{background:transparent;border:2px dashed var(--blue-line);color:var(--mute);cursor:default}
+.today .ball.pickhit{box-shadow:0 0 0 4px var(--good)}
+
+/* 建議五個號 */
+.pick{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.pick-h{font-size:17px;font-weight:700;color:var(--navy);margin:0 0 6px}
+.pick-h2{font-size:14px;font-weight:700;color:var(--mute);margin:8px 0 2px}
+.pick .balls{margin-bottom:2px}
+.why{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:4px}
+.why li{display:flex;gap:12px;align-items:baseline;font-size:14px;line-height:1.55}
+.why .pn{flex:0 0 auto;min-width:32px;text-align:center;font-weight:700;background:var(--ball);color:var(--on-navy);border-radius:6px;padding:0 6px}
+.why li.wnote{color:var(--mute);font-size:13px;padding-left:44px}
+
+/* 判斷參考 */
+.judge-sub{color:var(--mute);font-size:13.5px;margin:-4px 0 12px}
+.jrows{display:grid;gap:5px}
+.jrow{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,1.7fr) minmax(200px,1fr);gap:16px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:7px 12px;background:var(--bg)}
+.jname b{display:block;font-size:15px}
+.jname small{color:var(--mute);font-size:12px}
+.jballs{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.jballs .ball{width:34px;height:34px;font-size:13px;border-width:2px}
+.jballs .ball.rep{border-width:3px}
+.jnone{color:var(--mute);font-size:13px}
+.jstat .rate{font-size:21px;font-weight:700;line-height:1.2}
+.jstat .vs{font-size:12px;color:var(--mute);font-weight:400}
+.jbar{position:relative;height:8px;border-radius:4px;background:var(--track);margin:7px 0 3px}
+.jbar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--ball)}
+.jbar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--accent);text-decoration:none}
+.jstat .vd{font-size:12.5px;margin-top:2px;color:var(--mute)}
+.jstat .vd.up{color:var(--good);font-weight:700}
+.jstat .vd.down{color:var(--accent);font-weight:700}
+.jnote{margin:10px 0 0;font-size:12.5px;color:var(--mute)}
+.payout{margin-top:8px;padding:8px 12px;border:1px solid var(--line);border-radius:10px}
+.payout .lab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;flex-wrap:wrap}
+.payout .lab b{font-size:22px;color:var(--accent)}
+.payout .bar{margin:8px 0 6px}
+.payout .bar u{background:var(--navy)}
+.payout .txt{font-size:13px;color:var(--mute)}
+@media (max-width:1000px){.jrow{grid-template-columns:minmax(0,1fr);gap:10px}}
+.foot{margin-top:12px;font-size:12px;color:var(--mute);text-align:center}
+
+@media (max-width:1000px){
+  .main{grid-template-columns:minmax(0,1fr)}
+  .side{position:static}
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .wrap{padding-block:12px 32px}
+  .top h1{font-size:22px}
+  .pad{padding:14px 14px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+  .row{grid-template-columns:92px 1fr;gap:6px}
+  .row .rn{display:none}
+  .ball.sm{width:32px;height:32px;font-size:13px}
+  .row .balls{gap:5px}
+  .ball{width:42px;height:42px}
+  .ctl{flex-wrap:wrap;gap:6px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>今彩539 重點關注板</h1>
+      <div class="sub" id="dataline">載入中…</div>
+    </div>
+    <div class="status">
+      <span class="chip" id="chip"><i></i><span id="chipText">內建資料</span></span>
+      <button class="btn" id="refreshBtn" type="button">重新抓取</button>
+    </div>
+  </header>
+
+  <nav class="nav" id="nav" aria-label="跳到">
+    <button type="button" data-go="hero">本期重點</button>
+    <button type="button" data-go="star">遺漏表</button>
+    <button type="button" data-go="gridsec">號碼總覽</button>
+    <button type="button" data-go="recentsec">最近開獎</button>
+    <button type="button" data-go="judge">判斷參考</button>
+  </nav>
+
+  <section class="card hero pad" id="hero" aria-labelledby="heroTitle">
+    <div class="hero-top">
+      <div>
+        <div class="eyebrow" id="nextline"></div>
+        <h2 id="heroTitle">本期重點關注號碼</h2>
+      </div>
+      <div class="ctl"><span class="seg-label">觀察最近</span>
+        <div class="seg" id="winSeg" role="group" aria-label="觀察期數">
+          <button type="button" data-w="3" aria-pressed="false">3 期</button>
+          <button type="button" data-w="4" aria-pressed="true">4 期</button>
+          <button type="button" data-w="5" aria-pressed="false">5 期</button>
+          <button type="button" data-w="6" aria-pressed="false">6 期</button>
+          <button type="button" data-w="8" aria-pressed="false">8 期</button>
+        </div>
+      </div>
+    </div>
+    <div class="today" id="today"></div>
+    <div class="hero-grid" id="heroGrid"></div>
+    <div class="pick" id="pick"></div>
+  </section>
+
+  <section class="card pad" id="star" style="margin-top:10px" aria-labelledby="starTitle">
+    <div class="sec-h"><h3 id="starTitle">遺漏表</h3></div>
+    <div class="blk"><div class="blk-h"><b>逐日遺漏</b>
+        <div class="ctl"><span class="seg-label">顯示</span>
+          <div class="seg" id="colSeg" role="group" aria-label="顯示幾天">
+            <button type="button" data-c="7" aria-pressed="true">一週</button>
+            <button type="button" data-c="13" aria-pressed="false">兩週</button>
+            <button type="button" data-c="26" aria-pressed="false">一個月</button>
+            <button type="button" data-c="999" aria-pressed="false">一年</button>
+          </div></div></div>
+      <div class="tblwrap"><table class="stbl" id="stbl"></table></div>
+      <div class="tleg" id="tleg"></div></div>
+    <div class="blk"><div class="blk-h"><b>全年熱度圖</b></div>
+      <div class="hmscroll" id="hmscroll"><canvas id="hm" aria-label="全年遺漏熱度圖"></canvas><div class="tip" id="hmTip" hidden></div></div>
+      <div class="hmleg" id="hmleg"></div>
+      <div class="curve" id="curve"></div></div>
+    <div class="blk"><div class="blk-h"><b>冷碼回補</b></div>
+      <div id="coldTbl"></div>
+      <div class="blk-h" style="margin-top:10px"><b>最近 12 期</b></div>
+      <div class="rrow hd"><span>日期</span><span>冷碼開出</span><span>總和</span><span>當期開出的號碼</span></div>
+      <div id="recentCold"></div><p class="sumnote" id="sumNote"></p></div>
+    <div class="blk"><div class="blk-h"><b>開出時已隔幾期</b></div><div id="gapHist"></div></div>
+  </section>
+
+  <div class="main">
+    <div style="display:grid;gap:10px;min-width:0">
+      <section class="card pad" id="gridsec" aria-labelledby="gridTitle">
+        <div class="sec-h">
+          <h3 id="gridTitle">1～39 號碼總覽</h3>
+          <div class="ctl"><span class="seg-label">排序</span>
+            <div class="seg" id="sortSeg" role="group" aria-label="排序方式">
+              <button type="button" data-s="num" aria-pressed="true">號碼</button>
+              <button type="button" data-s="rep" aria-pressed="false">連莊次數</button>
+              <button type="button" data-s="gap" aria-pressed="false">最近開出</button>
+              <button type="button" data-s="win" aria-pressed="false">近期次數</button>
+            </div>
+          </div>
+        </div>
+        <div class="legend" id="legend"></div>
+        <div class="grid" id="numGrid"></div>
+      </section>
+
+      <section class="card pad" id="recentsec" aria-labelledby="recentTitle">
+        <div class="sec-h"><h3 id="recentTitle">最近 12 期開獎</h3>
+          <span class="seg-label" style="margin:0">橘圈＝和前一期重複（連莊）</span></div>
+        <div class="rows" id="recent"></div>
+      </section>
+    </div>
+
+    <aside class="side">
+      <section class="card pad" id="detail" aria-live="polite"></section>
+      <section class="card pad" id="stats"></section>
+    </aside>
+  </div>
+
+  <section class="card pad" id="judge" style="margin-top:10px" aria-labelledby="judgeTitle">
+    <div class="sec-h"><h3 id="judgeTitle">判斷參考</h3></div>
+    <div class="jrows" id="jrows"></div>
+  </section>
+
+  <div class="foot" id="foot">資料來源：台灣彩券官網</div>
+</div>
+
+<script>
+(function(){
+"use strict";
+const DATA = [[115000001,"2026-01-01",[15,16,18,29,36],37033400,8490100],[115000002,"2026-01-02",[17,18,25,36,39],36947700,17390550],[115000003,"2026-01-03",[22,23,31,32,38],40023850,37617100],[115000004,"2026-01-05",[10,16,18,34,39],43097200,9448050],[115000005,"2026-01-06",[1,2,6,11,33],35902800,36855600],[115000006,"2026-01-07",[5,10,14,15,28],39383450,27866650],[115000007,"2026-01-08",[3,8,10,21,30],36144650,12251600],[115000008,"2026-01-09",[1,12,14,22,34],38281150,9910050],[115000009,"2026-01-10",[11,25,26,34,38],41356700,10103500],[115000010,"2026-01-12",[3,13,18,24,30],43429500,19551700],[115000011,"2026-01-13",[6,16,17,19,31],37673450,11154700],[115000012,"2026-01-14",[1,2,16,33,35],41354750,9602350],[115000013,"2026-01-15",[1,2,3,19,36],38353950,25894000],[115000014,"2026-01-16",[18,19,22,27,29],39021100,9754900],[115000015,"2026-01-17",[2,10,11,24,37],41458750,19679700],[115000016,"2026-01-19",[12,16,23,24,29],43128450,18611150],[115000017,"2026-01-20",[16,19,23,25,34],36314200,7819350],[115000018,"2026-01-21",[4,15,23,27,38],38080550,10826250],[115000019,"2026-01-22",[3,6,11,30,34],35611700,9718250],[115000020,"2026-01-23",[3,11,12,21,31],38135150,10984850],[115000021,"2026-01-24",[6,7,15,35,37],40415450,18253550],[115000022,"2026-01-26",[6,15,23,26,30],44211650,10781450],[115000023,"2026-01-27",[5,17,18,23,32],35612750,11989100],[115000024,"2026-01-28",[10,11,23,24,29],40813800,36469250],[115000025,"2026-01-29",[6,11,28,36,37],39544350,9799100],[115000026,"2026-01-30",[16,17,29,30,36],39535650,17056500],[115000027,"2026-01-31",[5,12,16,21,32],40841700,10169450],[115000028,"2026-02-02",[6,8,31,37,38],46145350,19681950],[115000029,"2026-02-03",[3,5,11,15,23],40581950,40137900],[115000030,"2026-02-04",[8,17,22,27,28],45847900,14235600],[115000031,"2026-02-05",[8,9,13,32,35],43727300,35560950],[115000032,"2026-02-06",[1,6,29,32,34],41727850,9920150],[115000033,"2026-02-07",[3,8,22,27,32],43953350,19232400],[115000034,"2026-02-09",[16,21,25,31,35],51106200,36384900],[115000035,"2026-02-10",[10,11,17,22,36],42184250,20491250],[115000036,"2026-02-11",[11,15,18,29,33],46635700,29117150],[115000037,"2026-02-12",[1,12,21,35,37],58129000,45468900],[115000038,"2026-02-13",[4,28,31,33,34],58293700,34025250],[115000039,"2026-02-14",[1,3,13,31,36],58735300,36695950],[115000040,"2026-02-15",[11,13,18,22,34],53953450,14151750],[115000041,"2026-02-16",[5,7,15,18,34],68107450,37126750],[115000042,"2026-02-17",[6,8,11,20,21],75479650,42972950],[115000043,"2026-02-18",[8,10,12,32,33],74832100,51058500],[115000044,"2026-02-19",[8,15,19,25,27],72896600,29415050],[115000045,"2026-02-20",[4,11,22,23,27],75361250,33674450],[115000046,"2026-02-21",[1,8,19,20,25],75055250,49896700],[115000047,"2026-02-22",[8,13,16,24,25],63074900,16349600],[115000048,"2026-02-23",[3,10,12,27,36],62761250,48078350],[115000049,"2026-02-24",[16,23,25,32,36],60982200,24682300],[115000050,"2026-02-25",[5,22,28,35,36],60288200,46480200],[115000051,"2026-02-26",[3,6,9,31,39],57747650,28758900],[115000052,"2026-02-27",[1,22,23,37,39],56458000,43698000],[115000053,"2026-02-28",[2,4,13,26,27],54422450,47837900],[115000054,"2026-03-01",[2,8,15,29,31],47866050,43140250],[115000055,"2026-03-02",[3,12,20,21,27],56219550,38115550],[115000056,"2026-03-03",[2,19,21,32,35],63167550,24408950],[115000057,"2026-03-04",[4,8,12,16,17],45436900,30224350],[115000058,"2026-03-05",[1,4,8,12,36],43087600,11715550],[115000059,"2026-03-06",[19,24,29,32,34],43006850,16938750],[115000060,"2026-03-07",[15,17,18,34,36],45136350,10344400],[115000061,"2026-03-09",[7,12,15,32,38],46860900,11713450],[115000062,"2026-03-10",[11,12,14,17,32],39034550,19610400],[115000063,"2026-03-11",[5,15,26,37,38],45962650,28188350],[115000064,"2026-03-12",[4,5,7,23,35],40955150,11259550],[115000065,"2026-03-13",[2,5,11,12,15],41652750,37499850],[115000066,"2026-03-14",[8,10,18,20,34],44241650,14978900],[115000067,"2026-03-16",[17,19,21,29,34],47529750,20368400],[115000068,"2026-03-17",[11,13,19,22,27],39643050,27604700],[115000069,"2026-03-18",[21,22,31,32,35],43761450,26067050],[115000070,"2026-03-19",[5,23,25,30,37],39520050,20386650],[115000071,"2026-03-20",[3,11,15,33,39],44138200,39882550],[115000072,"2026-03-21",[7,14,15,19,22],42802950,10715800],[115000073,"2026-03-23",[7,12,24,29,35],44174650,29019100],[115000074,"2026-03-24",[10,20,28,29,36],38335100,25942650],[115000075,"2026-03-25",[3,13,31,33,36],41241100,28224650],[115000076,"2026-03-26",[14,17,20,24,37],38028450,9014000],[115000077,"2026-03-27",[8,18,24,34,35],37491400,33568200],[115000078,"2026-03-28",[6,9,11,16,17],40508400,15331450],[115000079,"2026-03-30",[6,8,20,22,32],43179800,11029900],[115000080,"2026-03-31",[9,16,23,35,39],37387550,25831250],[115000081,"2026-04-01",[3,10,11,13,23],40032550,36596250],[115000082,"2026-04-02",[1,9,13,18,21],39237900,17391000],[115000083,"2026-04-03",[6,8,9,25,35],36430600,10161550],[115000084,"2026-04-04",[4,17,25,31,36],35272850,10134000],[115000085,"2026-04-06",[7,11,17,31,34],40001250,26953050],[115000086,"2026-04-07",[4,8,21,27,29],33474400,9944050],[115000087,"2026-04-08",[2,4,5,6,29],41089700,18881150],[115000088,"2026-04-09",[2,15,25,31,38],37334550,16724750],[115000089,"2026-04-10",[9,21,25,27,30],38634250,16932250],[115000090,"2026-04-11",[7,12,17,24,31],40170300,21711200],[115000091,"2026-04-13",[18,30,31,37,38],42377450,16854550],[115000092,"2026-04-14",[9,14,27,29,33],36235700,26846050],[115000093,"2026-04-15",[2,9,11,29,30],39045350,10697750],[115000094,"2026-04-16",[6,8,12,21,30],35989900,36711600],[115000095,"2026-04-17",[1,2,7,16,26],37991400,10512850],[115000096,"2026-04-18",[7,25,26,29,31],39537350,34220900],[115000097,"2026-04-20",[3,4,5,20,36],41539450,40344450],[115000098,"2026-04-21",[1,6,14,26,28],36285400,17065650],[115000099,"2026-04-22",[5,7,24,38,39],39257000,11678400],[115000100,"2026-04-23",[2,10,17,25,35],34703050,18714400],[115000101,"2026-04-24",[16,21,25,29,34],34303900,8960100],[115000102,"2026-04-25",[3,20,21,22,33],37852850,18155100],[115000103,"2026-04-27",[8,18,20,23,27],41444050,24335400],[115000104,"2026-04-28",[7,8,21,35,38],36455600,9618100],[115000105,"2026-04-29",[2,6,22,32,36],37516400,19476850],[115000106,"2026-04-30",[6,15,27,30,31],35425850,8678550],[115000107,"2026-05-01",[2,3,14,16,20],37001250,25295000],[115000108,"2026-05-02",[8,9,17,25,38],38674850,41921200],[115000109,"2026-05-04",[8,22,26,36,39],39961600,33295200],[115000110,"2026-05-05",[8,16,24,27,37],32307200,17836200],[115000111,"2026-05-06",[4,10,11,34,39],40277850,28513100],[115000112,"2026-05-07",[1,6,18,25,36],37192550,35111600],[115000113,"2026-05-08",[18,19,23,26,28],37745100,19831950],[115000114,"2026-05-09",[11,18,21,22,25],40104650,10226900],[115000115,"2026-05-11",[2,13,21,36,37],42308100,9583350],[115000116,"2026-05-12",[1,4,12,22,26],36279500,26896850],[115000117,"2026-05-13",[2,6,7,9,23],36790400,19371950],[115000118,"2026-05-14",[8,18,28,35,39],34588400,26379800],[115000119,"2026-05-15",[1,13,23,25,36],37059400,33784350],[115000120,"2026-05-16",[2,11,28,32,33],38615150,9815250],[115000121,"2026-05-18",[8,15,20,32,33],40957400,25966300],[115000122,"2026-05-19",[4,6,24,31,32],34850950,23329700],[115000123,"2026-05-20",[1,20,21,23,35],38485100,9117600],[115000124,"2026-05-21",[9,25,28,34,36],35422050,19150750],[115000125,"2026-05-22",[4,8,15,16,37],35765250,26098650],[115000126,"2026-05-23",[6,15,16,24,38],37016350,17511850],[115000127,"2026-05-25",[5,6,12,36,37],39130450,19222050],[115000128,"2026-05-26",[2,7,11,14,37],33626800,34692550],[115000129,"2026-05-27",[2,3,18,19,21],36470750,25740300],[115000130,"2026-05-28",[6,9,12,19,31],34357750,17882800],[115000131,"2026-05-29",[12,15,20,34,35],34293400,7820400],[115000132,"2026-05-30",[2,3,4,13,39],36485050,8993300],[115000133,"2026-06-01",[5,14,19,20,28],39795200,26995250],[115000134,"2026-06-02",[7,12,22,26,30],33557100,26939750],[115000135,"2026-06-03",[2,8,17,25,38],36098300,40150197],[115000136,"2026-06-04",[2,8,24,29,35],32125250,8027750],[115000137,"2026-06-05",[7,21,26,27,31],32961450,16548150],[115000138,"2026-06-06",[13,27,30,37,38],38121400,8613700],[115000139,"2026-06-08",[8,14,17,18,28],37037950,28112600],[115000140,"2026-06-09",[10,17,20,25,28],29974350,16475450],[115000141,"2026-06-10",[1,4,32,35,39],36682250,35154750],[115000142,"2026-06-11",[8,15,20,29,31],34647050,25563750],[115000143,"2026-06-12",[6,8,18,29,31],33571100,25521700],[115000144,"2026-06-13",[4,5,6,34,36],37880700,18421450],[115000145,"2026-06-15",[12,16,24,28,36],37252100,10359900],[115000146,"2026-06-16",[5,17,23,25,29],33914050,18346250],[115000147,"2026-06-17",[8,10,15,16,37],37900800,18615550],[115000148,"2026-06-18",[9,20,27,28,30],36799550,26711900],[115000149,"2026-06-19",[1,5,7,13,25],35715500,35604300],[115000150,"2026-06-20",[4,11,24,25,31],37720850,11181100],[115000151,"2026-06-22",[1,7,28,29,34],39569550,9914750],[115000152,"2026-06-23",[2,14,25,29,36],34961950,9515000],[115000153,"2026-06-24",[3,17,21,32,33],36613150,40174550],[115000154,"2026-06-25",[6,13,21,29,34],30871000,15477400],[115000155,"2026-06-26",[8,10,14,26,36],32352850,9422350],[115000156,"2026-06-27",[4,14,21,31,32],35275300,15513650],[115000157,"2026-06-29",[11,15,30,34,36],38045350,8631000],[115000158,"2026-06-30",[3,11,23,26,37],35260300,9956950],[115000159,"2026-07-01",[1,3,12,14,34],36419100,16877450],[115000160,"2026-07-02",[1,6,8,13,30],32884250,25159200],[115000161,"2026-07-03",[7,11,31,36,37],35326050,10921850],[115000162,"2026-07-04",[2,10,15,31,37],36259550,16312700],[115000163,"2026-07-06",[1,10,12,14,38],37107750,18692200],[115000164,"2026-07-07",[9,21,24,27,34],34677800,10588500],[115000165,"2026-07-08",[1,11,23,30,34],36113050,8930700],[115000166,"2026-07-09",[18,22,28,35,37],33876150,11932450],[115000167,"2026-07-10",[5,13,15,21,26],33953300,17669500],[115000168,"2026-07-11",[10,25,27,35,38],25290200,14171150],[115000169,"2026-07-13",[3,4,5,34,35],36211300,33521950],[115000170,"2026-07-14",[1,6,13,15,37],34281750,26138450],[115000171,"2026-07-15",[6,16,19,21,30],36200400,16793050],[115000172,"2026-07-16",[13,25,28,30,31],32751450,7036500],[115000173,"2026-07-17",[10,12,28,29,35],36066800,9773100],[115000174,"2026-07-18",[18,29,33,34,37],35454150,17120450],[115000175,"2026-07-20",[10,12,13,20,24],36660850,9543850],[115000176,"2026-07-21",[12,19,27,37,39],34130700,8074650],[115000177,"2026-07-22",[3,14,19,21,31],34959700,17149700],[115000178,"2026-07-23",[12,14,19,25,26],32711000,15734000],[115000179,"2026-07-24",[5,17,27,29,36],35720100,19296450],[115000180,"2026-07-25",[8,12,16,23,39],34034450,19587850],[115000181,"2026-07-27",[7,16,19,24,32],35369650,17730650],[115000182,"2026-07-28",[5,8,13,23,31],35369600,27498500],[115000183,"2026-07-29",[5,14,32,33,36],35711450,16154350],[115000184,"2026-07-30",[4,7,8,16,38],33097650,9290400],[115000185,"2026-07-31",[1,9,12,25,26],34709650,28321950],[115000186,"2026-08-01",[6,11,18,22,29],36780950,45718800],[115000187,"2026-08-03",[7,21,23,28,35],39517050,18382800],[115000188,"2026-08-04",[9,32,35,37,39],34725650,8091900],[115000189,"2026-08-05",[2,4,22,25,29],37660750,9447850],[115000190,"2026-08-06",[3,9,16,24,35],34976850,32564250],[115000191,"2026-08-07",[6,11,12,13,19],35570950,36985200],[115000192,"2026-08-08",[5,11,24,31,32],37807350,16902850],[115000193,"2026-08-10",[1,7,16,23,35],38506800,21803750],[115000194,"2026-08-11",[7,17,19,23,30],35872050,9206950],[115000195,"2026-08-12",[7,12,17,20,32],37969850,9732450],[115000196,"2026-08-13",[5,11,12,17,18],34924900,10258900],[115000197,"2026-08-14",[7,19,21,25,34],35406950,26043100],[115000198,"2026-08-15",[12,14,21,35,37],36512950,10531900],[115000199,"2026-08-17",[19,22,27,28,38],38673950,34468200],[115000200,"2026-08-18",[5,6,10,28,39],34726700,34331150],[115000201,"2026-08-19",[2,6,7,32,38],34092150,15199000],[115000202,"2026-08-20",[4,14,27,32,34],32472700,7365200],[115000203,"2026-08-21",[11,12,18,20,29],32258050,25250900],[115000204,"2026-08-22",[9,10,29,30,34],33300450,15910900],[115000205,"2026-08-24",[9,10,19,23,26],32850300,24838800],[115000206,"2026-08-25",[8,21,23,30,35],30287250,15804700],[115000207,"2026-08-26",[13,19,23,35,38],36726550,7982950],[115000208,"2026-08-27",[2,3,7,25,33],33292050,26400100],[115000209,"2026-08-28",[2,4,9,12,36],34648300,17945500],[115000210,"2026-08-29",[3,6,17,23,33],34797150,9563650],[115000211,"2026-08-31",[5,10,12,33,39],35617900,9653900],[115000212,"2026-09-01",[2,4,22,30,38],29985050,7065500],[115000213,"2026-09-02",[7,8,13,16,18],35966200,34728200],[115000214,"2026-09-03",[18,19,22,23,34],30336050,14854900],[115000215,"2026-09-04",[2,4,15,17,24],33183300,18310650],[115000216,"2026-09-05",[3,8,10,28,38],36708500,12049700],[115000217,"2026-09-07",[19,25,26,31,35],38724650,17156600],[115000218,"2026-09-08",[3,7,25,29,30],34129950,8755050],[115000219,"2026-09-09",[5,6,8,28,29],37136700,37114850],[115000220,"2026-09-10",[4,14,30,35,38],35183000,8439400],[115000221,"2026-09-11",[12,15,23,25,27],35502200,27518950],[115000222,"2026-09-12",[6,17,24,25,30],37182450,25779600],[115000223,"2026-09-14",[1,15,32,34,39],37192400,25764450],[115000224,"2026-09-15",[4,12,23,26,31],33776700,18769600],[115000225,"2026-09-16",[7,8,12,13,19],36677500,12847350],[115000226,"2026-09-17",[2,8,11,12,34],33845200,17784600],[115000227,"2026-09-18",[2,3,6,24,34],35046650,8123800],[115000228,"2026-09-19",[2,17,27,29,35],36341600,33650250],[115000229,"2026-09-21",[4,20,22,30,38],37338950,19749050],[115000230,"2026-09-22",[8,13,20,31,34],34068050,8690250],[115000231,"2026-09-23",[8,10,14,16,30],36492650,34406750],[115000232,"2026-09-24",[5,8,18,19,30],35116750,25835950],[115000233,"2026-09-25",[6,15,20,30,33],35764600,17534050],[115000234,"2026-09-26",[17,18,30,34,39],36470750,7463600],[115000235,"2026-09-28",[13,19,21,27,32],35722500,17541450],[115000236,"2026-09-29",[6,13,17,26,28],33982750,24757450],[115000237,"2026-09-30",[2,7,9,14,33],37043150,19129650],[115000238,"2026-10-01",[1,3,16,28,38],34505850,17527250],[115000239,"2026-10-02",[13,24,30,34,38],35495300,16038800],[115000240,"2026-10-03",[5,28,29,33,38],36993300,9034550],[115000241,"2026-10-05",[2,5,8,16,31],36574700,34944950],[115000242,"2026-10-06",[14,25,26,29,33],34801550,23532150],[115000243,"2026-10-07",[5,11,14,18,19],37159100,17462100],[115000244,"2026-10-08",[3,7,15,17,30],35048850,11778450],[115000245,"2026-10-09",[20,23,25,27,31],35368350,8932850],[115000246,"2026-10-10",[14,21,23,32,34],38291600,9367400],[115000247,"2026-10-12",[6,16,24,36,39],39242700,35918500],[115000248,"2026-10-13",[2,3,9,20,30],35070500,19071550],[115000249,"2026-10-14",[1,9,13,19,25],37450650,10096150],[115000250,"2026-10-15",[14,15,26,32,34],34808900,8489050],[115000251,"2026-10-16",[9,23,24,25,32],36125100,16651800],[115000252,"2026-10-17",[10,20,26,32,39],37395850,32296550],[115000253,"2026-10-19",[4,12,16,22,36],37929850,31984050],[115000254,"2026-10-20",[1,15,30,36,38],34697050,14948700],[115000255,"2026-10-21",[4,8,15,18,28],35826100,10930700],[115000256,"2026-10-22",[3,8,14,23,28],32953350,34865500],[115000257,"2026-10-23",[3,7,14,17,27],26442350,34070250],[115000258,"2026-10-24",[1,17,24,27,35],31896450,7935750],[115000259,"2026-10-26",[13,15,19,28,35],39065400,9146150],[115000260,"2026-10-27",[2,6,15,27,28],34347350,25408000],[115000261,"2026-10-28",[6,11,13,19,35],37069650,17134700],[115000262,"2026-10-29",[2,11,14,21,22],34680950,9375300],[115000263,"2026-10-30",[9,11,12,31,37],35947500,37533600],[115000264,"2026-10-31",[2,5,17,28,37],37754600,35373050],[115000265,"2026-11-02",[29,31,33,35,38],38887950,18062750],[115000266,"2026-11-03",[5,10,30,32,34],34420550,31367550],[115000267,"2026-11-04",[2,8,18,33,39],37815650,10342500],[115000268,"2026-11-05",[20,28,32,36,37],35477600,17700300],[115000269,"2026-11-06",[14,20,23,26,29],36513900,33733650],[115000270,"2026-11-07",[10,21,24,32,34],37871750,33161900],[115000271,"2026-11-09",[7,9,28,30,33],38847800,35223650],[115000272,"2026-11-10",[1,19,24,29,34],35153150,23665550],[115000273,"2026-11-11",[14,21,29,30,32],38449650,8489550],[115000274,"2026-11-12",[2,9,30,37,38],35428700,15907500],[115000275,"2026-11-13",[8,11,17,38,39],36403550,36079200],[115000276,"2026-11-14",[3,6,20,30,32],34149300,17139550],[115000277,"2026-11-16",[11,21,22,35,37],39847200,9223600],[115000278,"2026-11-17",[5,17,26,32,38],35112800,9128400],[115000279,"2026-11-18",[20,22,27,35,39],37430950,24121150],[115000280,"2026-11-19",[2,10,23,24,37],33968350,17575700],[115000281,"2026-11-20",[3,5,7,11,20],35229500,37186550],[115000282,"2026-11-21",[7,19,20,28,32],37426100,16945350],[115000283,"2026-11-23",[4,7,22,30,34],39629100,10453850],[115000284,"2026-11-24",[15,19,23,24,39],31850800,7487850],[115000285,"2026-11-25",[6,12,29,32,34],37141500,27974000],[115000286,"2026-11-26",[12,13,14,21,36],34397700,18430300],[115000287,"2026-11-27",[8,21,28,35,39],36266500,17181250],[115000288,"2026-11-28",[4,12,17,28,34],36639500,9530250],[115000289,"2026-11-30",[15,29,31,32,36],39003500,16665050],[115000290,"2026-12-01",[12,13,16,28,35],34914200,8955750],[115000291,"2026-12-02",[17,19,30,38,39],37826850,26640050],[115000292,"2026-12-03",[20,22,27,33,39],35281850,25203800],[115000293,"2026-12-04",[8,9,26,32,38],37171400,18384400],[115000294,"2026-12-05",[1,17,18,22,39],38752500,17702500],[115000295,"2026-12-07",[9,19,31,33,38],40284950,17538100],[115000296,"2026-12-08",[5,14,21,23,30],0,0]];
+const LIVE = true;
+const PRE = [[6,8,11,19,38],[6,13,21,24,38],[10,21,22,26,27],[5,24,31,36,39],[8,14,22,24,35],[14,25,27,35,38],[3,4,24,27,33],[13,18,27,28,37],[2,3,4,34,36],[9,26,37,38,39],[3,19,20,21,26],[8,11,12,29,36],[9,16,21,22,38],[15,18,24,31,32],[4,6,11,29,37],[12,21,22,38,39],[7,11,14,26,27],[1,6,11,22,34],[19,21,27,32,39],[16,18,23,36,39],[2,6,9,29,32],[5,7,10,26,30],[14,15,18,23,29],[4,16,22,23,30],[1,6,10,13,27],[17,22,24,30,32],[11,12,17,34,36],[2,13,18,33,34],[3,14,22,25,31],[3,21,23,25,26],[13,20,21,32,37],[6,10,24,28,38],[10,20,28,30,37],[11,25,27,30,34],[1,9,27,29,30],[1,14,22,26,28],[1,9,17,25,30],[11,23,26,32,34],[10,12,14,31,35],[1,5,16,18,26],[15,18,22,24,31],[9,12,18,27,29],[6,7,18,31,35],[15,18,29,31,39],[16,27,28,29,33],[6,7,21,37,38],[4,5,8,27,39],[6,12,15,23,26],[2,5,24,38,39],[3,5,28,30,32],[5,7,21,23,29],[7,20,21,30,38],[4,5,7,13,14],[21,24,28,29,35],[5,8,10,23,25],[14,15,20,21,23],[6,7,24,27,34],[7,9,29,32,38],[8,14,25,28,31],[7,11,20,28,38],[8,20,23,25,26],[12,14,16,28,39],[6,18,26,28,36],[9,12,16,26,34],[2,25,32,35,36],[7,9,10,12,28],[2,9,19,21,33],[4,6,7,12,38],[5,12,14,23,33],[2,11,22,24,31],[5,8,11,13,22],[7,9,12,14,33],[6,19,20,33,37],[4,22,23,35,39],[2,10,13,28,32],[3,7,14,25,34],[3,11,13,28,37],[3,15,21,29,37],[14,20,21,28,33],[3,5,12,22,27],[10,19,25,36,39],[10,16,19,21,28],[3,4,10,18,39],[3,5,6,12,13],[1,16,20,28,34],[3,9,26,38,39],[2,4,12,15,29],[3,6,24,31,36],[4,9,19,22,34],[8,13,14,22,36],[4,5,9,18,24],[4,7,19,33,39],[4,18,21,30,37],[1,21,31,32,34],[2,17,32,35,38],[6,13,22,23,27],[13,22,30,37,38],[3,4,20,25,28],[8,15,27,37,38],[8,11,13,37,38],[3,4,11,21,34],[3,20,26,31,37],[18,20,25,29,31],[26,32,33,36,39],[5,27,28,31,37],[11,18,25,26,33],[8,12,19,27,28],[24,25,34,36,37],[1,7,12,29,39],[11,14,15,27,39],[7,24,28,31,32],[22,27,30,32,37],[7,8,9,26,34],[7,14,15,17,30],[5,19,31,34,39],[1,4,9,14,22],[13,18,20,23,36],[2,11,15,37,38],[12,20,25,28,29],[4,7,16,26,29],[14,24,31,36,37],[3,11,20,28,31],[1,5,33,36,38],[5,10,17,28,35],[10,13,32,33,37],[2,4,5,17,31],[9,30,36,38,39],[7,13,26,28,34],[7,19,22,25,28],[8,13,14,22,28],[8,27,30,33,36],[2,3,4,20,24],[2,5,8,13,29],[5,9,14,33,35],[1,7,20,25,37],[2,3,16,17,29],[6,22,23,24,32],[5,23,27,28,31],[7,8,15,30,39],[4,7,11,16,26],[2,6,17,25,26],[10,24,26,28,35],[2,9,21,31,38],[3,17,27,29,38],[2,10,14,33,35],[5,6,7,19,32],[4,9,32,33,36],[12,16,23,27,30],[1,5,16,35,38],[2,22,24,27,38],[9,22,24,30,35],[2,3,14,25,30],[14,18,28,36,39],[1,10,20,27,36],[1,15,19,28,38],[5,10,13,29,37],[11,12,24,27,33],[8,10,11,26,35]];
+const API = m => `https://api.taiwanlottery.com/TLCAPIWeB/Lottery/Daily539Result?period&month=${m}&endMonth=${m}&pageNum=1&pageSize=50`;
+const P = 5/39;
+const WD = ['日','一','二','三','四','五','六'];
+const pad = n => String(n).padStart(2,'0');
+const $ = s => document.querySelector(s);
+const dt = s => new Date(s+'T00:00:00');
+const md = s => { const d=dt(s); return (d.getMonth()+1)+'/'+d.getDate(); };
+const mdw = s => md(s)+'（週'+WD[dt(s).getDay()]+'）';
+const pct = (x,d=1) => (x*100).toFixed(d)+'%';
+
+let draws = DATA.map(r => ({p:r[0], d:r[1], n:r[2].slice().sort((a,b)=>a-b), s:r[3]||0, a:r[4]||0}));
+const state = { W:4, sort:'num', sel:null, tcols:7, net:{kind:'embed'} };
+let C = null;
+
+/* ---------- 計算 ---------- */
+function compute(W, arr = draws){
+  const N = arr.length;
+  const S = arr.map(x => new Set(x.n));
+  const rep = Array.from({length:N}, () => []);
+  for(let t=1;t<N;t++) rep[t] = arr[t].n.filter(n => S[t-1].has(n));
+  const st = {};
+  for(let n=1;n<=39;n++) st[n] = {n, appear:0, rep:0, trials:0, longest:0, last:-1, cur:0, events:[]};
+  for(let t=0;t<N;t++){
+    for(let n=1;n<=39;n++){
+      const s = st[n];
+      if(S[t].has(n)){
+        s.appear++; s.last=t; s.cur++;
+        if(s.cur>s.longest) s.longest=s.cur;
+        if(t>=1 && S[t-1].has(n)){ s.rep++; s.events.push(t); }
+        if(t<N-1) s.trials++;
+      } else s.cur = 0;
+    }
+  }
+  const start = Math.max(0, N-W);
+  const winRep = {}, winCnt = {}, winAt = {};
+  for(let n=1;n<=39;n++){ winCnt[n]=0; winAt[n]=[]; }
+  for(let t=start;t<N;t++) for(const n of arr[t].n){ winCnt[n]++; winAt[n].push(t); }
+  for(let t=start+1;t<N;t++) for(const n of rep[t]) (winRep[n] = winRep[n] || []).push(t);
+  let totalRep=0, nextEv=0, nextHit=0;
+  for(let t=1;t<N;t++){
+    totalRep += rep[t].length;
+    if(t<N-1) for(const n of rep[t]){ nextEv++; if(S[t+1].has(n)) nextHit++; }
+  }
+  return {N,S,rep,st,start,winRep,winCnt,winAt,totalRep,nextEv,nextHit,pairs:N-1};
+}
+const gapOf = n => C.st[n].last<0 ? C.N : (C.N-1-C.st[n].last);
+function verdictZ(hit, n){
+  if(!n) return '資料不足';
+  const z = (hit - n*P) / Math.sqrt(n*P*(1-P));
+  if(Math.abs(z) < 1.96) return '和純隨機沒有明顯差別';
+  return z>0 ? '明顯高於純隨機' : '明顯低於純隨機';
+}
+const ballCls = n => (gapOf(n)===0?' last':'') + (C.winRep[n]?' rep':'') + (gapOf(n)!==0 && C.winCnt[n]>0?' win':'');
+const ballBtn = (n, extra='') => `<button type="button" class="ball${ballCls(n)} ${extra}" data-n="${n}" aria-label="號碼 ${pad(n)}">${pad(n)}</button>`;
+
+/* ---------- 畫面 ---------- */
+function renderHead(){
+  const last = draws[C.N-1];
+  $('#dataline').textContent = `資料到 ${mdw(last.d)}・第 ${last.p} 期・共 ${C.N} 期`;
+  const d = dt(last.d);
+  do { d.setDate(d.getDate()+1); } while(d.getDay()===0);
+  const ds = d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  $('#nextline').textContent = `下一期預計 ${mdw(ds)} 開獎（晚上 8:30 左右）`;
+}
+
+function consecutive(ts){ for(let i=1;i<ts.length;i++) if(ts[i]-ts[i-1]!==1) return false; return true; }
+
+function renderHero(){
+  const N=C.N, last=draws[N-1], W=Math.min(state.W,N);
+  const range = `${md(draws[C.start].d)}～${md(last.d)}`;
+  const repNums = Object.keys(C.winRep).map(Number).sort((a,b)=>a-b);
+  const twice = [];
+  for(let n=1;n<=39;n++) if(C.winCnt[n]>=2) twice.push(n);
+
+  const g1 = `<div class="group g-rep">
+    <div class="gh"><b>已連莊</b></div>
+    ${repNums.length ? `<div class="balls">${repNums.map(n=>ballBtn(n,'lg')).join('')}</div>
+    <ul class="cap">${repNums.map(n=>{
+      const ts=C.winRep[n];
+      const txt = ts.map(t=>md(draws[t-1].d)+'→'+md(draws[t].d)).join('、');
+      const extra = ts.length>=2 && consecutive(ts) ? `<span>（連續 ${ts.length+1} 期）</span>` : '';
+      return `<li><b>${pad(n)}</b>${txt}${extra}</li>`;
+    }).join('')}</ul>` : `<div class="empty">這 ${W} 期內沒有連莊號碼</div>`}
+  </div>`;
+
+  const g2 = `<div class="group">
+    <div class="gh"><b>上一期開出</b></div>
+    <div class="balls">${last.n.map(n=>ballBtn(n,'lg')).join('')}</div>
+    <ul class="cap"><li>${mdw(last.d)}・第 ${last.p} 期</li></ul>
+  </div>`;
+
+  const g3 = `<div class="group">
+    <div class="gh"><b>近 ${W} 期開 2 次以上</b></div>
+    ${twice.length ? `<div class="balls">${twice.map(n=>ballBtn(n,'lg')).join('')}</div>
+    <ul class="cap">${twice.map(n=>`<li><b>${pad(n)}</b>${C.winAt[n].map(t=>md(draws[t].d)).join('、')}</li>`).join('')}</ul>`
+    : `<div class="empty">這 ${W} 期內沒有重複開出的號碼</div>`}
+  </div>`;
+  $('#heroGrid').innerHTML = g1 + g2 + g3;
+
+}
+
+/* ---------- 遺漏表（遺漏）---------- */
+const LV = [{lab:'剛開出（上一期）'},{lab:'遺漏 1～4 期'},{lab:'遺漏 5～9 期'},{lab:'冷碼 10～19 期'},{lab:'冷碼 20 期以上'}];
+const lvOf = g => g===0 ? 0 : g<=4 ? 1 : g<=9 ? 2 : g<=19 ? 3 : 4;
+let GM = null;
+function buildGaps(){
+  const sets = PRE.map(a=>new Set(a)).concat(draws.map(x=>new Set(x.n)));
+  const off = PRE.length, T = sets.length;
+  const g = new Array(40).fill(0), before = [], after = [];
+  for(let t=0;t<T;t++){
+    before.push(g.slice());
+    for(let n=1;n<=39;n++) g[n] = sets[t].has(n) ? 0 : g[n]+1;
+    after.push(g.slice());
+  }
+  GM = {sets, off, T, before, after};
+}
+function zJudge(hit, tr){
+  if(tr<30) return {vd:'次數太少，看不出來', cls:''};
+  const z = (hit - tr*P)/Math.sqrt(tr*P*(1-P));
+  if(Math.abs(z)<1.96) return {vd:'和純隨機沒有明顯差別', cls:''};
+  return z>0 ? {vd:'明顯高於純隨機', cls:'up'} : {vd:'明顯低於純隨機', cls:'down'};
+}
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const wdOf = s => '週'+WD[dt(s).getDay()];
+
+function renderStar(){
+  buildGaps();
+  const n = draws.length;
+  renderTable(); drawHeat(); renderCurve(); renderColdStats(); renderRecentCold(); renderGapHist();
+  $('#hmleg').innerHTML = [0,1,2,3,4].map(k=>`<span><i style="background:var(--l${k})"></i>${LV[k].lab}</span>`).join('') + '<span>黑框＝你選的號碼</span>';
+}
+
+function markTable(){
+  document.querySelectorAll('#stbl .tn').forEach(b => b.classList.toggle('sel', +b.dataset.n === state.sel));
+}
+
+function nextDrawDate(){
+  const d = dt(draws[draws.length-1].d);
+  do { d.setDate(d.getDate()+1); } while(d.getDay()===0);
+  return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+}
+
+/* 跟原站同樣的排法：列＝遺漏期數、欄＝開獎日（最新在左）、紅＝當期開出、黑＝冷碼 */
+function renderTable(){
+  const n = draws.length, C = Math.min(state.tcols, n+1);
+  const nd = nextDrawDate();
+  const cols = [{pending:true, date:nd, st:GM.after[GM.T-1], drawn:new Set()}];
+  for(let k=0;k<C-1;k++){
+    const i = n-1-k;
+    cols.push({pending:false, date:draws[i].d, st:GM.before[GM.off+i], drawn:new Set(draws[i].n)});
+  }
+  const rows = new Set();
+  cols.forEach(c=>{
+    c.by = {}; c.cold = 0; c.hitCold = 0; c.sum = 0;
+    for(let num=1;num<=39;num++){
+      const g = c.st[num];
+      (c.by[g] = c.by[g] || []).push(num); rows.add(g);
+      if(g>=10){ c.cold++; if(c.drawn.has(num)) c.hitCold++; }
+      if(c.drawn.has(num)) c.sum += g;
+    }
+  });
+  const gaps = [...rows].sort((a,b)=>b-a);
+  const chip = (c,num,g) => {
+    const cls = c.drawn.has(num) ? 'hit' : (g>=10 ? 'cold' : 'plain');
+    return `<button type="button" class="tn ${cls}${state.sel===num?' sel':''}" data-n="${num}" aria-label="號碼 ${pad(num)} 遺漏 ${g} 期">${pad(num)}</button>`;
+  };
+  const dh = c => { const d = dt(c.date); return d.getFullYear()+'/'+pad(d.getMonth()+1)+'/'+pad(d.getDate()); };
+  let h = `<thead><tr><th>期數</th>${cols.map(c=>`<th class="${c.pending?'pend':''}">${dh(c)}<small>${wdOf(c.date)}${c.pending?'・待開獎':''}</small></th>`).join('')}</tr></thead><tbody>`;
+  for(const g of gaps){
+    h += `<tr><th>${g}</th>${cols.map(c=>`<td><div class="tc">${(c.by[g]||[]).map(num=>chip(c,num,g)).join('')}</div></td>`).join('')}</tr>`;
+  }
+  h += `</tbody><tfoot><tr><th>總和</th>${cols.map(c=>`<td>${c.pending?'':c.sum}</td>`).join('')}</tr>
+    <tr><th>冷碼</th>${cols.map(c=>`<td>${c.pending?c.cold:c.hitCold+'/'+c.cold}</td>`).join('')}</tr></tfoot>`;
+  const tb = $('#stbl');
+  tb.innerHTML = h;
+  tb.style.minWidth = (58 + cols.length*96)+'px';
+  const lastD = draws[n-1].d;
+  $('#tleg').innerHTML = `<span><span class="tn hit">08</span>當天開出</span><span><span class="tn cold">25</span>冷碼（10 期以上沒開）</span><span><span class="tn plain">12</span>其他</span>`;
+  document.querySelectorAll('#colSeg button').forEach(b=>b.setAttribute('aria-pressed', String(+b.dataset.c===state.tcols)));
+}
+
+function drawHeat(){
+  const cv = $('#hm'); if(!cv || !GM) return;
+  const n = draws.length, wrap = $('#hmscroll');
+  const W = Math.max(760, wrap.clientWidth || 760), rh = 14, left = 30, top = 22, H = top + 39*rh + 4;
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+  cv.style.width = W+'px'; cv.style.height = H+'px';
+  const ctx = cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+  const col = [0,1,2,3,4].map(k=>cssv('--l'+k)), mute = cssv('--mute'), ink = cssv('--ink'), line = cssv('--line');
+  const cw = (W-left-6)/n;
+  for(let i=0;i<n;i++){
+    const row = GM.after[GM.off+i], x = left + i*cw, w = Math.ceil(cw) + 0.5;
+    for(let num=1;num<=39;num++){ ctx.fillStyle = col[lvOf(row[num])]; ctx.fillRect(x, top+(num-1)*rh, w, rh-1.5); }
+  }
+  ctx.fillStyle = mute; ctx.font = '9px "Microsoft JhengHei",sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  for(let num=1;num<=39;num++) ctx.fillText(pad(num), left-5, top+(num-1)*rh+rh/2-0.5);
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.font = '11px "Microsoft JhengHei",sans-serif';
+  let pm = '';
+  for(let i=0;i<n;i++){
+    const m = draws[i].d.slice(5,7);
+    if(m!==pm){ ctx.fillStyle = line; ctx.fillRect(left+i*cw, 15, 1, top-15); ctx.fillStyle = mute; ctx.fillText(+m+'月', left+i*cw+3, 12); pm = m; }
+  }
+  if(state.sel){ ctx.strokeStyle = ink; ctx.lineWidth = 1.8; ctx.strokeRect(left-1, top+(state.sel-1)*rh-1, W-left-4, rh+0.5); }
+  cv._geo = {W, rh, left, top, cw};
+}
+
+function renderCurve(){
+  const num = state.sel, n = draws.length;
+  const pts = draws.map((_,i)=>GM.after[GM.off+i][num]);
+  const hits = pts.filter(g=>g===0).length, maxg = Math.max(...pts), cur = pts[n-1];
+  const bs = []; for(let i=0;i<n;i++) if(pts[i]===0) bs.push(GM.before[GM.off+i][num]);
+  const avgB = bs.length ? bs.reduce((a,b)=>a+b,0)/bs.length : 0;
+  const W = 680, H = 150, L = 30, R = 8, T = 10, B = 22, pw = W-L-R, ph = H-T-B;
+  const ymax = Math.max(20, Math.ceil(maxg/10)*10);
+  const X = i => L + pw*(n<=1 ? 0 : i/(n-1)), Y = g => T + ph - g/ymax*ph;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${pad(num)} 號的遺漏曲線" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft JhengHei,PingFang TC,sans-serif">`;
+  s += `<rect x="${L}" y="${Y(ymax)}" width="${pw}" height="${Y(10)-Y(ymax)}" style="fill:var(--l4);opacity:.10"/>`;
+  for(let v=0; v<=ymax; v+=10){ s += `<line x1="${L}" y1="${Y(v)}" x2="${W-R}" y2="${Y(v)}" style="stroke:var(--line)"/><text x="${L-6}" y="${Y(v)+4}" font-size="11" text-anchor="end" style="fill:var(--mute)">${v}</text>`; }
+  s += `<line x1="${L}" y1="${Y(10)}" x2="${W-R}" y2="${Y(10)}" stroke-dasharray="5 4" style="stroke:var(--accent)"/><text x="${W-R-2}" y="${Y(10)-4}" font-size="11" text-anchor="end" style="fill:var(--accent)">冷碼線（10 期）</text>`;
+  s += `<polyline fill="none" stroke-width="1.5" style="stroke:var(--ball)" points="${pts.map((g,i)=>X(i).toFixed(1)+','+Y(g).toFixed(1)).join(' ')}"/>`;
+  pts.forEach((g,i)=>{ if(g===0) s += `<circle cx="${X(i).toFixed(1)}" cy="${Y(0)}" r="2.8" style="fill:var(--l0)"/>`; });
+  let pm = '';
+  for(let i=0;i<n;i++){ const m = draws[i].d.slice(5,7); if(m!==pm){ s += `<text x="${X(i)+2}" y="${H-6}" font-size="11" style="fill:var(--mute)">${+m}月</text>`; pm = m; } }
+  s += '</svg>';
+  $('#curve').innerHTML = `<div class="ct"><span><b>${pad(num)} 號</b> 的遺漏曲線</span>
+    <span>今年開 ${hits} 次・平均每 ${hits ? (n/hits).toFixed(1) : '—'} 期開 1 次・開出前平均已隔 ${avgB.toFixed(1)} 期・最長 ${maxg} 期沒開・現在遺漏 ${cur} 期</span></div>${s}`;
+}
+
+function renderColdStats(){
+  const n = draws.length;
+  const rows = [5,10,15,20].map(thr=>{
+    let cnt = 0, hit = 0;
+    for(let i=0;i<n;i++){
+      const t = GM.off+i;
+      for(let num=1;num<=39;num++) if(GM.before[t][num]>=thr){ cnt++; if(GM.sets[t].has(num)) hit++; }
+    }
+    const rate = cnt ? hit/cnt : 0, v = zJudge(hit, cnt);
+    return `<div class="crow"><div><b>${thr} 期以上沒開</b><br><small>${thr>=10?'冷碼':'偏冷'}</small></div>
+      <div>平均每期有 <b>${(cnt/n).toFixed(1)}</b> 個</div>
+      <div>後來開出 <b>${hit.toLocaleString()}</b> / ${cnt.toLocaleString()} 次</div>
+      <div class="jstat"><div class="rate">${pct(rate)}</div><div class="jbar"><i style="width:${Math.min(100,rate/0.3*100)}%"></i><u style="left:${P/0.3*100}%"></u></div><div class="vs">橘線＝純隨機 ${pct(P)}</div></div>
+      <div class="vd ${v.cls}">${v.vd}</div></div>`;
+  });
+  $('#coldTbl').innerHTML = rows.join('');
+}
+
+function renderRecentCold(){
+  const n = draws.length, out = [], sums = [];
+  for(let i=0;i<n;i++){
+    const t = GM.off+i; let s = 0;
+    for(const num of draws[i].n) s += GM.before[t][num];
+    sums.push(s);
+  }
+  for(let i=n-1;i>=Math.max(0,n-12);i--){
+    const t = GM.off+i;
+    let y = 0; for(let num=1;num<=39;num++) if(GM.before[t][num]>=10) y++;
+    const hitCold = draws[i].n.filter(num=>GM.before[t][num]>=10).length;
+    out.push(`<div class="rrow"><span>${md(draws[i].d)}（${wdOf(draws[i].d)}）</span><span><b>${hitCold}</b> / ${y}</span><span><b>${sums[i]}</b></span>
+      <div class="chips">${draws[i].n.map(num=>{ const g = GM.before[t][num]; return `<span class="gchip lv${lvOf(g)}">${pad(num)}<sup>${g}</sup></span>`; }).join('')}</div></div>`);
+  }
+  $('#recentCold').innerHTML = out.join('');
+  const sorted = sums.slice().sort((a,b)=>a-b), mean = sums.reduce((a,b)=>a+b,0)/n;
+  const med = sorted[Math.floor(n/2)], last = sums[n-1];
+  const rank = sums.filter(x=>x<last).length/n;
+  $('#sumNote').innerHTML = `今年總和：平均 <b>${mean.toFixed(1)}</b>（純隨機 ${(5*(1-P)/P).toFixed(1)}）・中位數 ${med}・最小 ${sorted[0]}・最大 ${sorted[n-1]}・最近一期 <b>${last}</b>`;
+}
+
+function renderGapHist(){
+  const n = draws.length, total = 5*n;
+  const bins = [[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,8],[9,9],[10,14],[15,19],[20,29],[30,999]];
+  const q = 1-P, th = (a,b) => b>=999 ? Math.pow(q,a) : Math.pow(q,a)-Math.pow(q,b+1);
+  const cnt = bins.map(()=>0);
+  for(let i=0;i<n;i++){
+    const t = GM.off+i;
+    for(const num of draws[i].n){ const g = GM.before[t][num]; cnt[bins.findIndex(b=>g>=b[0] && g<=b[1])]++; }
+  }
+  const W = 680, H = 230, L = 40, R = 10, T = 14, B = 44, pw = W-L-R, ph = H-T-B, ymax = 0.16;
+  const gw = pw/bins.length, bw = gw*0.62;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="開出時已隔幾期的分布" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft JhengHei,PingFang TC,sans-serif">`;
+  for(let v=0; v<=0.16; v+=0.04){ const y = T+ph-v/ymax*ph; s += `<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" style="stroke:var(--line)"/><text x="${L-6}" y="${y+4}" font-size="11" text-anchor="end" style="fill:var(--mute)">${Math.round(v*100)}%</text>`; }
+  bins.forEach((b,i)=>{
+    const share = cnt[i]/total, tv = th(b[0],b[1]), cx = L + gw*(i+0.5);
+    const h = share/ymax*ph, y = T+ph-h;
+    s += `<rect x="${cx-bw/2}" y="${y}" width="${bw}" height="${Math.max(h,0.8)}" rx="2" style="fill:${b[0]>=10?'var(--l3)':'var(--ball)'}"/>`;
+    const ty = T+ph-tv/ymax*ph;
+    s += `<line x1="${cx-bw/2-3}" y1="${ty}" x2="${cx+bw/2+3}" y2="${ty}" stroke-width="2.5" style="stroke:var(--accent)"/>`;
+    s += `<text x="${cx}" y="${y-5}" font-size="11" text-anchor="middle" style="fill:var(--ink)">${(share*100).toFixed(1)}</text>`;
+    const lab = b[1]>=999 ? b[0]+'+' : (b[0]===b[1] ? ''+b[0] : b[0]+'–'+b[1]);
+    s += `<text x="${cx}" y="${H-24}" font-size="12" text-anchor="middle" style="fill:var(--ink)">${lab}</text>`;
+  });
+  s += `<text x="${L+pw/2}" y="${H-6}" font-size="12" text-anchor="middle" style="fill:var(--mute)">開出前已隔幾期</text></svg>`;
+  const cold = cnt.slice(10).reduce((a,b)=>a+b,0)/total, coldTh = th(10,999);
+  $('#gapHist').innerHTML = s;
+}
+
+function initStar(){
+  const cv = $('#hm'), tip = $('#hmTip');
+  const pos = e => {
+    const g = cv._geo; if(!g) return null;
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    const i = Math.floor((x-g.left)/g.cw), num = Math.floor((y-g.top)/g.rh)+1;
+    return {x, y, i, num, g};
+  };
+  cv.addEventListener('mousemove', e=>{
+    const p = pos(e); if(!p) return;
+    if(p.i<0 || p.i>=draws.length || p.num<1 || p.num>39){ tip.hidden = true; return; }
+    const gap = GM.after[GM.off+p.i][p.num];
+    tip.textContent = `${md(draws[p.i].d)}（${wdOf(draws[p.i].d)}）｜${pad(p.num)} 號｜${gap===0?'這期開出':'遺漏 '+gap+' 期'}`;
+    tip.hidden = false;
+    tip.style.left = Math.min(p.x+14, p.g.W-190)+'px'; tip.style.top = Math.max(0, p.y-32)+'px';
+  });
+  cv.addEventListener('mouseleave', ()=>{ tip.hidden = true; });
+  cv.addEventListener('click', e=>{
+    const p = pos(e); if(!p) return;
+    if(p.num>=1 && p.num<=39) select(p.num, false);
+  });
+  $('#colSeg').addEventListener('click', e=>{ const b=e.target.closest('button[data-c]'); if(!b) return; state.tcols=+b.dataset.c; renderTable(); });
+  document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click', ()=>{
+    const el = document.getElementById(b.dataset.go); if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  }));
+  let rt = null;
+  window.addEventListener('resize', ()=>{ clearTimeout(rt); rt = setTimeout(drawHeat, 150); });
+  try{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawHeat); }catch(e){}
+  try{ new MutationObserver(drawHeat).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']}); }catch(e){}
+}
+
+/* ---------- 建議五個號：條件重疊最多的五顆 ---------- */
+let JUDGE = null;
+function pickList(Cx, W){
+  const N = Cx.N, cand = [];
+  for(let n=1;n<=39;n++){
+    const s = Cx.st[n];
+    const a = Cx.S[N-1].has(n);
+    const d = a && N>=2 && Cx.S[N-2].has(n);
+    const b = !!Cx.winRep[n];
+    const c2 = Cx.winCnt[n] >= 2;
+    const score = (a?1:0) + (d?1:0) + (b?1:0) + (c2?1:0);
+    if(score>0) cand.push({n, a, d, b, c2, score, rep:s.rep});
+  }
+  cand.sort((x,y)=> y.score-x.score || y.rep-x.rep || x.n-y.n);
+  return cand.slice(0,5);
+}
+function localToday(){ const d = new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function renderToday(){
+  const N = draws.length, W = Math.min(state.W, N), last = draws[N-1], today = localToday();
+  let left, balls, right = '';
+  if(last.d !== today && nextDrawDate() === today){
+    left = `<b>本期開出</b><small>${mdw(today)}・晚上 8:30 開獎</small>`;
+    balls = [0,1,2,3,4].map(()=>'<span class="ball lg empty">?</span>').join('');
+    right = '<span style="color:var(--mute)">尚未開出，官網更新後這裡會自動出現</span>';
+  } else {
+    left = `<b>本期開出</b><small>${mdw(last.d)}・第 ${last.p} 期</small>`;
+    let pk = [], hits = [];
+    if(N-1 >= W+1){
+      pk = pickList(compute(W, draws.slice(0, N-1)), W).map(o=>o.n);
+      hits = pk.filter(n=>last.n.includes(n));
+    }
+    balls = last.n.map(n=>`<button type="button" class="ball lg${ballCls(n)}${pk.includes(n)?' pickhit':''}" data-n="${n}" aria-label="號碼 ${pad(n)}">${pad(n)}</button>`).join('');
+    if(pk.length) right = `開獎前建議 ${pk.map(pad).join('、')}　→　命中 <b>${hits.length}</b> 個${hits.length ? '：'+hits.map(pad).join('、') : ''}`;
+  }
+  $('#today').innerHTML = `<div class="tt">${left}</div><div class="balls">${balls}</div><div class="res">${right}</div>`;
+}
+function renderPick(){
+  const N = draws.length, W = Math.min(state.W, N), lastD = draws[N-1].d;
+  const pick = pickList(C, W);
+  const lines = pick.map(o=>{
+    const s = C.st[o.n], why = [];
+    if(o.a) why.push(`上一期（${md(lastD)}）開出`);
+    if(o.d && s.cur>=2) why.push(`連續開了 ${s.cur} 期`);
+    if(o.b) why.push(`近 ${W} 期內連莊（${C.winRep[o.n].map(t=>md(draws[t-1].d)+'→'+md(draws[t].d)).join('、')}）`);
+    if(o.c2) why.push(`近 ${W} 期開 ${C.winCnt[o.n]} 次（${C.winAt[o.n].map(t=>md(draws[t].d)).join('、')}）`);
+    why.push(`全年連莊 ${s.rep} 次／${s.trials} 次機會（${pct(s.trials ? s.rep/s.trials : 0)}）`);
+    return `<li><span class="pn">${pad(o.n)}</span><span>${why.join('・')}</span></li>`;
+  });
+  $('#pick').innerHTML = `<div class="pick-h">建議五個號</div>
+    <div class="balls">${pick.map(o=>ballBtn(o.n,'lg')).join('')}</div>
+    <div class="pick-h2">建議原因</div>
+    <ul class="why">${lines.join('')}</ul>`;
+}
+
+/* ---------- 判斷參考：條件回測 ---------- */
+function renderJudge(){
+  const N = draws.length, W = state.W;
+  const S = draws.map(x => new Set(x.n));
+  const last = Array(40).fill(-1);
+  const lastAt = [];
+  for(let t=0;t<N;t++){ for(const n of draws[t].n) last[n]=t; lastAt.push(last.slice()); }
+  const cnt = (t,from) => { const c = Array(40).fill(0); for(let i=Math.max(0,from);i<=t;i++) for(const n of draws[i].n) c[n]++; return c; };
+  const all = Array.from({length:39}, (_,i)=>i+1);
+  const conds = [
+    {name:'上一期開出', desc:'這期再開＝連莊', t0:0,
+      mem:t=>draws[t].n},
+    {name:'已連莊', desc:'上一期、上上期都開出', t0:1,
+      mem:t=>draws[t].n.filter(n=>S[t-1].has(n))},
+    {name:`近 ${W} 期內連莊`, desc:'相鄰兩期都開過（你看的「四期內連莊」）', t0:W-1,
+      mem:t=>{ const set=new Set(); for(let i=t-W+2;i<=t;i++) for(const n of draws[i].n) if(S[i-1].has(n)) set.add(n); return [...set].sort((a,b)=>a-b); }},
+    {name:`近 ${W} 期開 2 次以上`, desc:'含不相鄰', t0:W-1,
+      mem:t=>{ const c=cnt(t,t-W+1); return all.filter(n=>c[n]>=2); }},
+    {name:'遺漏 10 期以上', desc:'連續 10 期沒開（冷號）', t0:9,
+      mem:t=>all.filter(n=>t-lastAt[t][n]>=10)},
+    {name:'近 10 期開 3 次以上', desc:'最近很常開（熱號）', t0:9,
+      mem:t=>{ const c=cnt(t,t-9); return all.filter(n=>c[n]>=3); }},
+  ];
+  const rows = conds.map(c=>{
+    let tr=0, hit=0;
+    for(let t=c.t0;t<=N-2;t++) for(const n of c.mem(t)){ tr++; if(S[t+1].has(n)) hit++; }
+    const today = c.mem(N-1);
+    const rate = tr ? hit/tr : 0;
+    const z = tr ? (hit - tr*P)/Math.sqrt(tr*P*(1-P)) : 0;
+    let cls='', vd='';
+    if(tr<30){ vd='次數太少，看不出來'; }
+    else if(Math.abs(z)<1.96){ vd='和純隨機沒有明顯差別'; }
+    else if(z>0){ vd='明顯高於純隨機'; cls='up'; }
+    else { vd='明顯低於純隨機'; cls='down'; }
+    return {c,tr,hit,rate,today,vd,cls};
+  });
+  JUDGE = rows;
+  $('#jrows').innerHTML = rows.map(r=>`
+    <div class="jrow">
+      <div class="jname"><b>${r.c.name}</b></div>
+      <div class="jballs">${r.today.length ? r.today.map(n=>ballBtn(n)).join('') : '<span class="jnone">今天沒有號碼符合</span>'}</div>
+      <div class="jstat">
+        <div class="rate">${pct(r.rate)} <span class="vs">（${r.hit.toLocaleString()} / ${r.tr.toLocaleString()} 次）</span></div>
+        <div class="jbar"><i style="width:${Math.min(100,r.rate/0.3*100)}%"></i><u style="left:${P/0.3*100}%"></u></div>
+        <div class="vs">橘線＝純隨機 ${pct(P)}</div>
+        <div class="vd ${r.cls}">${r.vd}</div>
+      </div>
+    </div>`).join('');
+
+}
+
+function renderLegend(){
+  $('#legend').innerHTML =
+    `<span><span class="ball last" style="width:18px;height:18px"></span>上一期開出</span>`+
+    `<span><span class="ball rep" style="width:18px;height:18px"></span>近 ${state.W} 期內連莊</span>`+
+    `<span><span class="ball win" style="width:18px;height:18px"></span>近 ${state.W} 期內有開</span>`+
+    `<span><span class="ball" style="width:18px;height:18px"></span>其他</span>`;
+}
+
+function renderGrid(){
+  const list = Array.from({length:39}, (_,i)=>i+1);
+  const key = {
+    num: n=>n,
+    rep: n=>-C.st[n].rep,
+    gap: n=>gapOf(n),
+    win: n=>-C.winCnt[n]
+  }[state.sort];
+  list.sort((a,b)=> key(a)-key(b) || a-b);
+  $('#numGrid').innerHTML = list.map(n=>{
+    const s=C.st[n], g=gapOf(n);
+    return `<button type="button" class="cell${state.sel===n?' sel':''}" data-n="${n}" aria-label="號碼 ${pad(n)} 連莊 ${s.rep} 次">
+      <span class="ball${ballCls(n)}">${pad(n)}</span>
+      <span class="meta">連莊 <b>${s.rep}</b> 次<br>${g===0?'<b>上期開出</b>':'遺漏 '+g+' 期'}</span>
+    </button>`;
+  }).join('');
+}
+
+function renderRecent(){
+  const rows=[];
+  for(let t=C.N-1;t>=Math.max(0,C.N-12);t--){
+    const d=draws[t];
+    const balls = d.n.map(n=>`<span class="ball sm${t>=1 && C.S[t-1].has(n)?' rep':''}">${pad(n)}</span>`).join('');
+    rows.push(`<div class="row"><div class="dt"><b>${md(d.d)}（週${WD[dt(d.d).getDay()]}）${t===C.N-1?'<span class="tagnew">最新</span>':''}</b><small>第 ${d.p} 期</small></div>
+      <div class="balls">${balls}</div>
+      <div class="rn">${t>=1 ? '連莊 <b>'+C.rep[t].length+'</b>' : ''}</div></div>`);
+  }
+  $('#recent').innerHTML = rows.join('');
+}
+
+function renderDetail(){
+  const n = state.sel; const s=C.st[n]; const g=gapOf(n);
+  const winN = C.winCnt[n];
+  const tags = [];
+  if(g===0) tags.push('<span class="tag n">上一期開出</span>');
+  if(C.winRep[n]) tags.push(`<span class="tag o">近 ${state.W} 期內連莊</span>`);
+  if(winN>=2) tags.push(`<span class="tag b">近 ${state.W} 期開 ${winN} 次</span>`);
+  if(g>0) tags.push(`<span class="tag">遺漏 ${g} 期</span>`);
+  if(s.cur>=2) tags.push(`<span class="tag o">目前連續 ${s.cur} 期</span>`);
+  const rate = s.trials ? s.rep/s.trials : 0;
+  const ls = Math.min(30, C.N);
+  let strip='';
+  for(let t=C.N-ls;t<C.N;t++){
+    const on = C.S[t].has(n), rp = on && t>=1 && C.S[t-1].has(n);
+    strip += `<i class="${rp?'rp':on?'on':''}" title="${md(draws[t].d)}${on?' 開出':''}"></i>`;
+  }
+  const evs = s.events.slice(-8).reverse().map(t=>`<li>${md(draws[t-1].d)} → ${md(draws[t].d)}<span>第 ${draws[t].p} 期</span></li>`).join('');
+  $('#detail').innerHTML = `
+    <div class="d-head"><span class="ball lg${ballCls(n)}" style="cursor:default">${pad(n)}</span>
+      <div><h3>${pad(n)} 號</h3><div class="tags">${tags.join('')||'<span class="tag">近期沒有特別狀態</span>'}</div></div></div>
+    <div class="tiles">
+      <div class="tile"><small>全部出現</small><b>${s.appear} 次</b><em>理論約 ${(C.N*P).toFixed(1)} 次</em></div>
+      <div class="tile"><small>連莊次數</small><b>${s.rep} 次</b><em>${s.trials} 次機會・${pct(rate)}（理論 ${pct(P)}）</em></div>
+      <div class="tile"><small>最近一次開出</small><b>${s.last<0?'—':md(draws[s.last].d)}</b><em>${g===0?'就是上一期':'已遺漏 '+g+' 期'}</em></div>
+      <div class="tile"><small>最長連續</small><b>${s.longest} 期</b><em>全部資料內</em></div>
+    </div>
+    <div class="d-sec">最近 ${ls} 期（藍＝開出、橘＝連莊）</div>
+    <div class="strip">${strip}</div>
+    <div class="axis"><span>${md(draws[C.N-ls].d)}</span><span>${md(draws[C.N-1].d)}</span></div>
+    <div class="d-sec">連莊紀錄（最近 ${Math.min(8,s.events.length)} 次，共 ${s.rep} 次）</div>
+    ${evs ? `<ul class="ev">${evs}</ul>` : '<div class="empty">還沒有連莊紀錄</div>'}`;
+}
+
+function renderStats(){
+  const a = C.totalRep/(5*C.pairs), b = C.nextEv ? C.nextHit/C.nextEv : 0;
+  const mean = C.totalRep/C.pairs;
+  const bar = (v,max)=>`<div class="bar"><i style="width:${Math.min(100,v/max*100)}%"></i><u style="left:${P/max*100}%"></u></div>`;
+  $('#stats').innerHTML = `
+    <div class="sec-h"><h3>歷史比例</h3></div>
+    <div class="cmp"><div class="lab"><span>上一期開出的號碼，這期又開</span><b>${pct(a)}</b></div>${bar(a,0.3)}
+      <div class="bar-note"><span>${C.totalRep} / ${5*C.pairs}</span><span>橘線＝純隨機 ${pct(P)}</span></div></div>
+    <div class="cmp"><div class="lab"><span>已連莊的號碼，下一期再開</span><b>${pct(b)}</b></div>${bar(b,0.3)}
+      <div class="bar-note"><span>${C.nextHit} / ${C.nextEv}</span><span>橘線＝純隨機 ${pct(P)}</span></div></div>`;
+}
+
+function renderAll(){
+  C = compute(state.W);
+  if(state.sel===null){
+    const reps = Object.keys(C.winRep).map(Number).sort((a,b)=>a-b);
+    state.sel = reps.length ? reps[0] : draws[C.N-1].n[0];
+  }
+  renderHead(); renderHero(); renderStar(); renderJudge(); renderPick(); renderToday(); renderLegend(); renderGrid(); renderRecent(); renderDetail(); renderStats();
+  document.querySelectorAll('#winSeg button').forEach(b=>b.setAttribute('aria-pressed', String(+b.dataset.w===state.W)));
+  document.querySelectorAll('#sortSeg button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.s===state.sort)));
+  renderChip();
+}
+
+function renderChip(){
+  const chip=$('#chip'), txt=$('#chipText'), k=state.net;
+  chip.className='chip '+(k.kind==='live'?'live':k.kind==='loading'?'loading':'');
+  if(k.kind==='live') txt.textContent = `已連線更新 ${k.time}`+(k.added?`・新增 ${k.added} 期`:'・沒有新資料');
+  else if(k.kind==='loading') txt.textContent='更新中…';
+  else if(k.kind==='offline') txt.textContent='無法連線，使用內建資料';
+  else if(k.kind==='fixed') txt.textContent='固定資料版・到 '+md(draws[draws.length-1].d);
+  else txt.textContent='內建資料';
+}
+
+/* ---------- 互動 ---------- */
+function select(n, scroll=true){
+  state.sel = n;
+  renderGrid(); renderDetail(); markTable(); drawHeat(); renderCurve();
+  if(scroll && window.innerWidth<=1000) $('#detail').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+document.addEventListener('click', e=>{
+  const b = e.target.closest('[data-n]');
+  if(b){ select(+b.dataset.n, !b.closest('#star')); }
+});
+$('#winSeg').addEventListener('click', e=>{
+  const b=e.target.closest('button[data-w]'); if(!b) return;
+  state.W=+b.dataset.w; renderAll();
+});
+$('#sortSeg').addEventListener('click', e=>{
+  const b=e.target.closest('button[data-s]'); if(!b) return;
+  state.sort=b.dataset.s; renderAll();
+});
+$('#refreshBtn').addEventListener('click', ()=>refresh());
+
+async function refresh(){
+  state.net = {kind:'loading'}; renderChip();
+  try{
+    const last = draws[draws.length-1];
+    const ld = dt(last.d), now = new Date();
+    const months=[]; let y=ld.getFullYear(), m=ld.getMonth()+1;
+    while(y<now.getFullYear() || (y===now.getFullYear() && m<=now.getMonth()+1)){
+      months.push(`${y}-${pad(m)}`); m++; if(m>12){ m=1; y++; }
+      if(months.length>24) break;
+    }
+    const known = new Set(draws.map(x=>x.p)); let added=0;
+    for(const mo of months){
+      const ctl = new AbortController(); const to = setTimeout(()=>ctl.abort(), 12000);
+      const r = await fetch(API(mo), {cache:'no-store', signal:ctl.signal}); clearTimeout(to);
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      const j = await r.json();
+      const arr = (j.content && j.content.daily539Res) || [];
+      for(const x of arr){
+        if(Array.isArray(x.drawNumberSize) && x.drawNumberSize.length===5){
+          const nums = x.drawNumberSize.slice().sort((a,b)=>a-b);
+          const ex = draws.find(d=>d.p===x.period);
+          if(ex){ ex.n = nums; if(x.sellAmount) ex.s = x.sellAmount; if(x.totalAmount) ex.a = x.totalAmount; }
+          else { draws.push({p:x.period, d:x.lotteryDate.slice(0,10), n:nums, s:x.sellAmount||0, a:x.totalAmount||0}); added++; }
+        }
+      }
+    }
+    draws.sort((a,b)=>a.p-b.p);
+    const t = new Date();
+    state.net = {kind:'live', added, time: pad(t.getHours())+':'+pad(t.getMinutes())};
+  }catch(err){
+    state.net = {kind:'offline'};
+  }
+  renderAll();
+}
+
+initStar();
+if(LIVE){
+  renderAll();
+  refresh();
+}else{
+  $('#refreshBtn').hidden = true;
+  state.net = {kind:'fixed'};
+  renderAll();
+}
+})();
+</script>
+
+</body>
+</html>
